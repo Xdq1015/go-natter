@@ -13,7 +13,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build \
     -trimpath \
     -ldflags="-s -w" \
-    -o /natter ./cmd/natter
+    -o /natter .
 
 # Runtime stage
 FROM alpine:3.22
