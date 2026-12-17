@@ -20,9 +20,9 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     -o /natter .
 
 # Runtime stage
-FROM alpine:3.22
+FROM alpine:3.25.1
 
-RUN apk add --no-cache iptables ca-certificates
+RUN apk add --no-cache curl iptables ca-certificates
 
 COPY --from=builder /natter /usr/local/bin/go-natter
 
